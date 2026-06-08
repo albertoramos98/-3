@@ -1,0 +1,200 @@
+:root {
+    --bg-cream: #FAF7F2;
+    --dusty-rose: #DDA7A5;
+    --muted-pink: #E8C3C4;
+    --soft-white: #FFFFFF;
+    --text-brown: #4A3B3C;
+    --accent-red: #C55D5D;
+    --glass-bg: rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.6);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-cream);
+    color: var(--text-brown);
+    font-family: 'Playfair Display', serif;
+    overflow-x: hidden;
+    /* Removed cursor: none to ensure button interaction is clear */
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+}
+
+.handwritten { font-family: 'Great Vibes', cursive; }
+
+#hero {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-cream);
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 9999; /* Highest priority */
+    transition: transform 1.2s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.letter-envelope {
+    background: white;
+    width: 90%;
+    max-width: 500px;
+    padding: 4rem 2rem;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+    border-radius: 12px;
+    position: relative;
+    border: 1px solid #eee;
+}
+
+.letter-envelope::after {
+    content: "";
+    position: absolute;
+    top: 15px; left: 15px; right: 15px; bottom: 15px;
+    border: 1px solid var(--muted-pink);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.title { font-size: 2.2rem; margin-bottom: 1rem; color: var(--text-brown); }
+.subtitle { font-size: 1.1rem; font-style: italic; margin-bottom: 2.5rem; line-height: 1.6; }
+
+.btn-elegant {
+    padding: 1.2rem 4rem;
+    font-size: 1.2rem;
+    background: var(--dusty-rose);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(221, 167, 165, 0.4);
+    transition: all 0.3s;
+    position: relative;
+    z-index: 10000;
+}
+
+.btn-elegant:hover {
+    transform: translateY(-5px) scale(1.05);
+    background: var(--accent-red);
+}
+
+#main-content {
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.content-visible #main-content { opacity: 1; }
+.content-visible #hero { transform: translateY(-100%); pointer-events: none; }
+
+#intro {
+    background: white;
+    margin-top: 3rem;
+    padding: 3rem;
+    border-radius: 20px;
+}
+
+.intro-text p { font-size: 1.25rem; line-height: 1.8; margin-bottom: 1.5rem; }
+.highlight-text { font-weight: 700; color: var(--accent-red); font-size: 1.5rem !important; }
+
+.section-title { text-align: center; font-size: 2.8rem; margin: 4rem 0 2rem; }
+
+.scrapbook-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 3rem;
+}
+
+.polaroid {
+    background: white;
+    padding: 15px 15px 50px 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transform: rotate(var(--rotation));
+}
+
+.polaroid img { width: 100%; height: 280px; object-fit: cover; }
+
+.reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.reason-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    padding: 2.5rem 1.5rem;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.reason-number { font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: var(--dusty-rose); }
+
+#final { padding: 10rem 2rem; text-align: center; }
+
+/* Reveal Animations */
+.reason-card, .fade-in, .polaroid {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out;
+}
+
+.visible { opacity: 1 !important; transform: translateY(0) !important; }
+
+#music-control {
+    position: fixed;
+    top: 2rem; right: 2rem;
+    z-index: 8000;
+}
+
+#music-toggle {
+    background: white;
+    border: 1px solid #ddd;
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.hidden { display: none; }
+
+#custom-cursor {
+    position: fixed;
+    width: 20px; height: 20px;
+    background: var(--dusty-rose);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10001;
+    mix-blend-mode: multiply;
+}
+
+.heart-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    color: var(--accent-red);
+}
